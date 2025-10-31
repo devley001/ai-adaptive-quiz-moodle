@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Button Test</title>
+</head>
+<body>
+    <h2>AI Quiz Generator Button Test</h2>
+    
+    <select id="aiq-topic-select">
+        <option value="physics">Physics</option>
+        <option value="mathematics">Mathematics</option>
+    </select>
+    
+    <button id="aiq-generate-btn" onclick="testGenerate()">Generate Question</button>
+    <button id="aiq-view-analytics" onclick="testAnalytics()">View Analytics</button>
+    
+    <div id="result"></div>
+    
+    <script>
+    function testGenerate() {
+        console.log('Generate button test clicked');
+        var topic = document.getElementById('aiq-topic-select').value;
+        
+        fetch('/blocks/aiquizgen/ajax.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                action: 'get_question',
+                topic: topic,
+                courseid: 1
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            console.log('Response:', data);
+            document.getElementById('result').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+        })
+        .catch(e => {
+            console.error('Error:', e);
+            document.getElementById('result').innerHTML = 'Error: ' + e.message;
+        });
+    }
+    
+    function testAnalytics() {
+        console.log('Analytics button test clicked');
+        
+        fetch('/blocks/aiquizgen/ajax.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({action: 'get_analytics'})
+        })
+        .then(r => r.json())
+        .then(data => {
+            console.log('Analytics response:', data);
+            document.getElementById('result').innerHTML = data.html || 'No HTML returned';
+        })
+        .catch(e => {
+            console.error('Analytics error:', e);
+            document.getElementById('result').innerHTML = 'Analytics Error: ' + e.message;
+        });
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Sensitive files
+.env
+config_api.php
+
+# Moodle specific
+error_log
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test files
+test_*.php
+simple_test.php
